@@ -1,4 +1,4 @@
-# ShotBrief - Creative Production Toolkit
+# ShotBrief — Creative Production Toolkit
 
 **ShotBrief** is a lightweight, local-first, open-source tool for designers, filmmakers and AI-assisted creative teams. It translates a shared creative brief into consistent per-shot prompts and an editable production shot list.
 

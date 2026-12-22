@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShotBrief — Creative Toolkit</title>
+<meta name="description" content="A free, local-first toolkit for creative direction, structured AI prompts and shot planning.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="mark" aria-hidden="true">S<span>.</span></div><div><strong>ShotBrief</strong><small>Creative production toolkit</small></div></div>
+  <div class="top-actions"><span class="save-status" id="save-status" role="status">Ready</span><button type="button" id="sample" class="quiet">Load sample</button><button type="button" id="new-project" class="quiet">New project</button></div>
+</header>
+<main>
+  <section class="hero">
+    <div><p class="eyebrow">CREATIVE WORKSPACE</p><h1>From brief to shot.</h1><p class="subhead">Build consistent, structured prompts and a production-ready shot list in one place.</p></div>
+    <div class="metrics"><div><strong id="shot-count">0</strong><span>Shots</span></div><div><strong id="runtime">0s</strong><span>Duration</span></div><div><strong id="aspect-metric">9:16</strong><span>Format</span></div></div>
+  </section>
+  <div class="workspace">
+    <section class="panel direction-panel">
+      <div class="panel-head"><div><h2>Creative direction</h2><p>Shared across every shot.</p></div></div>
+      <div class="fields">
+        <label>Project title<input data-field="title" placeholder="e.g. Studio campaign"></label>
+        <label>Audience / deliverable<input data-field="audience" placeholder="e.g. 15-second product film"></label>
+        <label>Creative direction<textarea data-field="direction" rows="3" placeholder="Concept, visual language, mood..."></textarea></label>
+        <label>Palette &amp; materials<textarea data-field="palette" rows="2" placeholder="Colors, finishes, textures..."></textarea></label>
+        <label>Lighting<textarea data-field="light" rows="2" placeholder="Direction, quality, atmosphere..."></textarea></label>
+        <label>Aspect ratio<select data-field="aspect"><option>9:16</option><option>4:5</option><option>1:1</option><option>16:9</option><option>3:2</option><option>21:9</option></select></label>
+        <label>Continuity &amp; exclusions<textarea data-field="constraints" rows="3" placeholder="Keep constant; avoid these elements..."></textarea></label>
+      </div>
+    </section>
+    <section class="panel shots-panel">
+      <div class="panel-head"><div><h2>Shot planner</h2><p>Define framing, action and camera for each shot.</p></div><button type="button" class="primary" id="add-shot">+ Add shot</button></div>
+      <div id="shot-list" class="shot-list"></div>
+      <div id="empty-shots" hidden><p>No shots yet. Add a shot to begin.</p></div>
+    </section>
+    <section class="panel export-panel">
+      <div class="panel-head"><div><h2>Prompt output</h2><p>Live preview of the production brief.</p></div></div>
+      <label class="preview-label">Preview<select id="preview-select"><option value="all">All shots</option></select></label>
+      <pre id="prompt-preview" tabindex="0" aria-label="Prompt preview"></pre>
+      <div class="export-actions"><button type="button" id="copy-prompt" class="primary">Copy prompt</button><button type="button" id="export-txt">TXT</button><button type="button" id="export-csv">CSV</button><button type="button" id="export-json">JSON</button></div>
+      <label class="import-control">Import project JSON<input type="file" id="import-json" accept=".json,application/json"></label>
+      <p class="privacy">Your project is saved locally in this browser. No account, API key or server is required.</p>
+    </section>
+  </div>
+</main>
+<footer>ShotBrief • Open-source creative tooling • v0.1.0</footer>
+<template id="shot-template">
+<article class="shot">
+  <div class="shot-top"><span class="shot-number"></span><input data-shot-field="name" aria-label="Shot name" placeholder="Name this shot"><div class="shot-actions"><button type="button" data-action="up" title="Move shot up" aria-label="Move shot up">↑</button><button type="button" data-action="down" title="Move shot down" aria-label="Move shot down">↓</button><button type="button" data-action="duplicate" title="Duplicate shot" aria-label="Duplicate shot">⧉</button><button type="button" data-action="delete" title="Delete shot" aria-label="Delete shot">×</button></div></div>
+  <div class="shot-fields"><label>Framing<select data-shot-field="type"></select></label><label>Duration (seconds)<input type="number" min="0" max="3600" step="0.5" data-shot-field="seconds"></label><label class="full">Subject &amp; action<textarea rows="2" data-shot-field="subject" placeholder="What happens in this frame?"></textarea></label><label class="full">Camera &amp; movement<input data-shot-field="camera" placeholder="Angle, lens, motion..."></label><label class="full">Shot-specific notes<input data-shot-field="notes" placeholder="Details to retain or avoid"></label></div>
+</article>
+</template>
+<script type="module" src="app.js"></script>
+</body>
+</html>

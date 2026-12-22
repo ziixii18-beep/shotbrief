@@ -1,0 +1,9 @@
+{
+  "name": "shotbrief",
+  "version": "0.1.0",
+  "description": "A local-first creative production toolkit for structured AI prompts and shot plans.",
+  "private": false,
+  "type": "module",
+  "scripts": {"test":"node --test tests/core.test.mjs","serve":"npx http-server . -p 8080"},
+  "license": "MIT"
+}
